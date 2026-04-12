@@ -99,7 +99,6 @@
             width: 220px;
             height: 220px;
             border-radius: 50%;
-            object-fit: cover;
             border: 4px solid var(--border);
             flex-shrink: 0;
             background: linear-gradient(135deg, var(--primary), var(--accent));
@@ -109,6 +108,13 @@
             color: white;
             font-size: 4rem;
             font-family: 'Source Serif 4', serif;
+            overflow: hidden;
+        }
+        .hero-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
         }
         .social-links {
             margin-top: 1.5rem;
@@ -401,7 +407,7 @@
         <h1>Jeongmoon Choi</h1>
         <p class="subtitle">Ph.D. Candidate, Chemical &amp; Biomolecular Engineering<br>University of Pennsylvania</p>
         <p>
-            I am a 6th-year Ph.D. candidate in the
+            I am a Ph.D. candidate in the
             <a href="https://cbe.seas.upenn.edu/" style="color:var(--accent)">Department of Chemical and Biomolecular Engineering</a>
             at the University of Pennsylvania, working in the
             <a href="https://patelgroup.seas.upenn.edu/" style="color:var(--accent)">Patel Group</a>.
@@ -424,7 +430,9 @@
             </a>
         </div>
     </div>
-    <div class="hero-photo">JC</div>
+    <div class="hero-photo">
+        <img src="images/profile.jpg" alt="Jeongmoon Choi">
+    </div>
 </header>
 
 <!-- Research -->
@@ -438,7 +446,7 @@
         </div>
         <div class="research-card">
             <span class="icon">&#129482;</span>
-            <h3>Ice Nucleation &amp; Clathrates</h3>
+            <h3>Ice Nucleation</h3>
             <p>Investigating the mechanisms of heterogeneous ice nucleation on mineral surfaces and characterizing surface ice-philicity through enhanced sampling methods and free energy calculations.</p>
         </div>
         <div class="research-card">
@@ -459,8 +467,8 @@
                     Enhanced Accumulation and Penetration of Magnetic Nanoclusters in Tumors Using an 8-Magnet Halbach Array Leads to Improved Cancer Treatment
                 </a>
             </div>
-            <div class="pub-authors"><span class="me">Jeongmoon Choi</span> et al.</div>
-            <div class="pub-venue">ACS Nano <span class="pub-year">2025</span></div>
+            <div class="pub-authors">Bian Jang, Ahmad Amirshaghaghi, <span class="me">Jeongmoon Choi</span>, Joann Miller, David A. Issadore, Theresa M. Busch, Zhiliang Cheng, Andrew Tsourkas</div>
+            <div class="pub-venue">ACS Nano, 19(1), 1794&ndash;1808 <span class="pub-year">2025</span></div>
         </li>
         <li class="pub-item">
             <div class="pub-title">
@@ -469,7 +477,7 @@
                 </a>
             </div>
             <div class="pub-authors">Aniket U. Thosar, Yusheng Cai, Sean M. Marks, Zachariah Vicars, <span class="me">Jeongmoon Choi</span>, Akash Pallath, Amish J. Patel</div>
-            <div class="pub-venue">Proceedings of the National Academy of Sciences (PNAS) <span class="pub-year">2024</span></div>
+            <div class="pub-venue">Proceedings of the National Academy of Sciences (PNAS), 121(24), e2320205121 <span class="pub-year">2024</span></div>
         </li>
         <li class="pub-item">
             <div class="pub-title">
@@ -482,33 +490,18 @@
         </li>
         <li class="pub-item">
             <div class="pub-title">
-                <a href="https://pubs.acs.org/doi/10.1021/acs.jpcb.3c01627" target="_blank">
-                    Characterizing Surface Ice-Philicity Using Molecular Simulations and Enhanced Sampling
+                <a href="https://pubs.acs.org/doi/10.1021/acscatal.9b01537" target="_blank">
+                    Zeolite-Catalyzed Isobutene Amination: Mechanism and Kinetics
                 </a>
             </div>
-            <div class="pub-authors">Zachariah Vicars, <span class="me">Jeongmoon Choi</span>, Sean M. Marks, Richard C. Remsing, Amish J. Patel</div>
-            <div class="pub-venue">The Journal of Physical Chemistry B, 127(27), 6125&ndash;6135 <span class="pub-year">2023</span></div>
-        </li>
-        <li class="pub-item">
-            <div class="pub-title">
-                <a href="https://pubs.acs.org/doi/10.1021/acs.jpcc.1c08269" target="_blank">
-                    Unraveling the Mechanism of Ice Nucleation by Mica (001) Surfaces
-                </a>
-            </div>
-            <div class="pub-authors"><span class="me">Jeongmoon Choi</span>, Zachariah Vicars, Sean M. Marks, Richard C. Remsing, Amish J. Patel</div>
-            <div class="pub-venue">The Journal of Physical Chemistry C <span class="pub-year">2021</span></div>
+            <div class="pub-authors">Christopher R. Ho, Lance A. Bettinson, <span class="me">Jeongmoon Choi</span>, Martin Head-Gordon, Alexis T. Bell</div>
+            <div class="pub-venue">ACS Catalysis, 9(8), 7012&ndash;7022 <span class="pub-year">2019</span></div>
         </li>
     </ul>
     <div class="pub-sync-note">
         <i class="fas fa-sync-alt"></i>&ensp;
         For the most up-to-date list, visit my
         <a href="https://scholar.google.com/citations?user=bxydTzgAAAAJ" target="_blank">Google Scholar profile</a>.
-        <br>
-        <button id="fetch-scholar-btn" onclick="fetchScholarData()"
-            style="margin-top:0.8rem; padding:0.5rem 1.2rem; border:1px solid var(--accent); background:white; color:var(--accent); border-radius:6px; cursor:pointer; font-weight:500; font-size:0.85rem;">
-            <i class="fas fa-download"></i>&ensp;Sync from Google Scholar
-        </button>
-        <div id="scholar-status" style="margin-top:0.5rem; font-size:0.82rem;"></div>
     </div>
 </section>
 
@@ -596,28 +589,6 @@ window.addEventListener('scroll', () => {
     const nav = document.querySelector('nav');
     nav.style.boxShadow = window.scrollY > 10 ? '0 2px 20px rgba(0,0,0,0.08)' : 'none';
 });
-
-// Google Scholar sync via SerpAPI proxy or direct fetch
-// Since Google Scholar doesn't provide a public API, this uses a client-side
-// approach that opens the profile for manual reference. For full automation,
-// you would need a server-side proxy (e.g., using scholarly or serpapi).
-function fetchScholarData() {
-    const status = document.getElementById('scholar-status');
-    const scholarUrl = 'https://scholar.google.com/citations?user=bxydTzgAAAAJ&hl=en&sortby=pubdate';
-
-    status.innerHTML = '<span style="color:var(--accent);">Opening Google Scholar profile in a new tab for reference...</span>';
-
-    // Open Scholar profile for manual sync reference
-    window.open(scholarUrl, '_blank');
-
-    status.innerHTML = `
-        <span style="color:var(--text-muted);">
-            Google Scholar doesn't offer a public API for direct syncing.<br>
-            To automate this, consider using a backend service with
-            <a href="https://github.com/scholarly-python-package/scholarly" target="_blank" style="color:var(--accent);">scholarly</a>
-            or <a href="https://serpapi.com/google-scholar-author-api" target="_blank" style="color:var(--accent);">SerpAPI</a>.
-        </span>`;
-}
 </script>
 
 </body>
