@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git fetch *)",
+      "Bash(findstr /C:\"BioMDAgent\" /C:\"MDAgent\" /C:\"MDPilot\")",
+      "Bash(git show *)",
+      "Read(//tmp/**)",
+      "Bash(git pull *)"
+    ]
+  }
+}
